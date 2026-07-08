@@ -1,0 +1,79 @@
+{
+	"name": "@roastery-capsules/jwt",
+	"description": "JWT signing and verification capsule for the Roastery CMS ecosystem — HMAC tokens via jose, a Barista plugin, and normalized terroir exceptions.",
+	"version": "0.0.1",
+	"type": "module",
+	"author": {
+		"name": "Alan Reis",
+		"email": "alanreisanjo@gmail.com",
+		"url": "https://github.com/Hoyasumii"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/roastery-cms/capsules-jwt"
+	},
+	"license": "MIT",
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"typesVersions": {
+		"*": {
+			"*": [
+				"./dist/*/index.d.ts"
+			]
+		}
+	},
+	"keywords": [
+		"hoyasumii",
+		"roastery",
+		"roastery-cms",
+		"capsule",
+		"@roastery-capsules/jwt",
+		"jwt",
+		"jose",
+		"authentication",
+		"elysia",
+		"barista"
+	],
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js",
+			"require": "./dist/index.cjs"
+		},
+		"./*": {
+			"types": "./dist/*/index.d.ts",
+			"import": "./dist/*/index.js",
+			"require": "./dist/*/index.cjs"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "biome check --fix && tsup 'src/**/index.ts' --format cjs,esm --dts --tsconfig tsconfig.build.json --clean",
+		"test:unit": "bun test --env-file=.env.testing",
+		"test:coverage": "bun test --env-file=.env.testing --coverage",
+		"setup": "bun run build && bun link",
+		"prepare": "husky || true",
+		"knip": "knip"
+	},
+	"devDependencies": {
+		"@commitlint/cli": "^20.4.1",
+		"@commitlint/config-conventional": "^20.4.1",
+		"husky": "^9.1.7",
+		"knip": "^5.85.0"
+	},
+	"peerDependencies": {
+		"@types/bun": "latest",
+		"tsup": "^8.5.1",
+		"typescript": "^5.9.3"
+	},
+	"dependencies": {
+		"@roastery/barista": "^0.1.1",
+		"@roastery/blend": "0.0.2",
+		"@roastery/pantry": "^0.1.0",
+		"@roastery/terroir": "^0.1.0",
+		"jose": "^6.2.0"
+	}
+}
