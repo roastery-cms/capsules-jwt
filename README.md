@@ -86,7 +86,7 @@ const { payload } = await jwt.verify<{ email: string }>(token);
 
 ## Documentation
 
-In-depth, per-symbol documentation lives in [`docs/`](./docs):
+Every public export carries inline TSDoc — a package-level overview on the root entry point and a `@module` summary on each subpath barrel (`/dtos`, `/plugins`, `/types`) — so IDE hovers and the generated `.d.ts` files stay in sync with the in-depth, per-symbol guides in [`docs/`](./docs):
 
 - [`JsonWebToken`](./docs/json-web-token.md)
 - [`jwt` plugin](./docs/jwt-plugin.md)

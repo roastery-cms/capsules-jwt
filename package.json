@@ -1,7 +1,7 @@
 {
 	"name": "@roastery-capsules/jwt",
 	"description": "JWT signing and verification capsule for the Roastery CMS ecosystem — HMAC tokens via jose, a Barista plugin, and normalized terroir exceptions.",
-	"version": "0.0.1",
+	"version": "0.0.2",
 	"type": "module",
 	"author": {
 		"name": "Alan Reis",
@@ -71,7 +71,7 @@
 	},
 	"dependencies": {
 		"@roastery/barista": "^0.1.1",
-		"@roastery/blend": "0.0.2",
+		"@roastery/blend": "^0.0.3",
 		"@roastery/pantry": "^0.1.0",
 		"@roastery/terroir": "^0.1.0",
 		"jose": "^6.2.0"

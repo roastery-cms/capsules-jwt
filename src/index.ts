@@ -1,3 +1,17 @@
+/**
+ * HMAC JWT signing and verification capsule for the Roastery CMS ecosystem.
+ *
+ * @remarks
+ * Exposes {@link JsonWebToken} for standalone signing/verification, the
+ * {@link Jwt} `@roastery/blend` capsule manifest for platform registration,
+ * and the `jwt` Barista plugin (via the `/plugins` subpath) that decorates
+ * an app with a ready-to-use `JsonWebToken`. The `/dtos` subpath carries the
+ * `JWT_SECRET` environment schema and `/types` carries the JWS protected
+ * header and algorithm literals shared across the public API.
+ *
+ * @packageDocumentation
+ */
+
 import { Blend, type Owner, type Plugin, type Version } from "@roastery/blend";
 import type { t } from "@roastery/terroir";
 import { JwtDependenciesDTO } from "./dtos";
@@ -26,7 +40,7 @@ export { JsonWebToken } from "./json-web-token";
  */
 export class Jwt extends Blend {
 	override name: string = "@roastery-capsules/jwt";
-	override version: Version = "0.0.1";
+	override version: Version = "0.0.2";
 	override owner: Owner = {
 		email: "alanreisanjo@gmail.com",
 		name: "Alan Reis Anjos",
@@ -37,4 +51,6 @@ export class Jwt extends Blend {
 	override environmentNeeds: t.TSchema = JwtDependenciesDTO;
 	override plugin: Plugin = jwt;
 	override dependencies: undefined;
+	/** No routes of its own to group — the `jwt` plugin only decorates `app.decorator.jwt`. */
+	override tag: undefined;
 }
